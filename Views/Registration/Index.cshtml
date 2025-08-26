@@ -1,0 +1,107 @@
+﻿@{
+	ViewData["Title"] = "Register";
+}
+
+<h2>Create Registration</h2>
+<div id="alertBox" style="display:none;"></div> <!-- Alert container -->
+<form id="employeeForm">
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-control" id="Name" name="Name"  />
+    </div>
+    <div class="form-group">
+        <label>Age</label>
+        <input type="number" class="form-control" id="Age" name="Age"  />
+    </div>
+    <div class="form-group">
+        <label>Contact Number</label>
+        <input type="number" class="form-control" id="ContactNumber" name="ContactNumber"  />
+    </div>
+    <div class="form-group">
+        <label>Email ID</label>
+        <input type="email" class="form-control" id="EmailId" name="EmailId"  />
+    </div>
+    <div class="form-group">
+        <label>Salary</label>
+        <input type="number" class="form-control" id="Salary" name="Salary" step="0.01"  />
+    </div>
+    <button id="btnSave" type="submit" class="btn btn-primary" >Save</button>
+</form>
+
+
+<script src="~/js/registration/registration.js"></script>
+<style>
+    /* Error और success borders */
+    input.error {
+        border-color: red !important;
+    }
+
+    input.valid {
+        border-color: green !important;
+    }
+</style>
+
+
+<script>
+    $(document).ready(function () {
+        debugger
+        $("#employeeForm").validate({
+            onkeyup: function(element) { $(element).valid(); },
+            onfocusout: function(element) { $(element).valid(); },
+            rules: {
+                Name: { required: true, minlength: 2 },
+                Age: { required: true, number: true, min: 18 },
+                ContactNumber: { required: true, digits: true, minlength: 10, maxlength: 10 },
+                EmailId: { required: true, email: true },
+                Salary: { required: true, number: true, min: 0 }
+            },
+            messages: {
+                Name: { required: "Please enter name", minlength: "Name must be at least 2 characters" },
+                Age: { required: "Please enter age", number: "Only numbers allowed", min: "Age must be at least 18" },
+                ContactNumber: { required: "Please enter contact number", digits: "Only digits allowed", minlength: "Must be 10 digits", maxlength: "Must be 10 digits" },
+                EmailId: { required: "Please enter email", email: "Enter a valid email" },
+                Salary: { required: "Please enter salary", number: "Only numbers allowed", min: "Salary must be positive" }
+            },
+            errorClass: "text-danger",
+            highlight: function(element) {
+                $(element).addClass("error").removeClass("valid");
+            },
+            unhighlight: function(element) {
+                $(element).removeClass("error").addClass("valid");
+            },
+            submitHandler: function (form) {
+                $.ajax({
+                    url: "/Registration/Registration", // अपने Controller का URL डालें
+                    type: "POST",
+                    data: $(form).serialize(),
+                    success: function (response) {
+                        debugger
+                        showAlert("Form submitted successfully!", "success");
+                        $(form)[0].reset();
+                        $("input").removeClass("valid error");
+                    },
+                    error: function () {
+                        showAlert("Error while submitting form!", "danger");
+                    }
+                });
+                return false;
+            }
+        });
+
+        // Alert function
+        function showAlert(message, type) {
+            $("#alertBox")
+                .removeClass()
+                .addClass("alert alert-" + type)
+                .html(message)
+                .fadeIn();
+
+            setTimeout(function () {
+                $("#alertBox").fadeOut();
+            }, 3000);
+        }
+
+    });
+</script>
+
+

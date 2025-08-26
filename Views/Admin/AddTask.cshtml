@@ -1,0 +1,108 @@
+﻿@using Models.Task
+@model ProjectAndEmployee
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Task";
+}
+<input type="hidden" id="hdnTaskId" value="@Model.TaskModel.Id" />
+<h2>@(Model.TaskModel.Id > 0 ? "Edit Task" : "New Task")</h2>
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Create New Task</h4>
+        </div>
+        <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="projectName" class="form-label">Project Name</label>
+                        <select class="form-select" id="projectName" value="@Model.TaskModel.ProjectName">
+                            <option value="0">--Select--</option>
+                            @foreach (var project in Model.Projects)
+                            {
+                            bool selected = @project.ProjectId == @Model.TaskModel.ProjectId;
+                            <option value="@project.ProjectId" selected="@selected">@project.ProjectName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="taskTitle" class="form-label">Task Title</label>
+                        <input type="text" class="form-control" id="taskTitle" name="TaskTitle" value="@Model.TaskModel.TaskTitle" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="taskDes" class="form-label">Task Description</label>
+                    <input type="text" class="form-control" id="taskDes" name="TaskDesc" value="@Model.TaskModel.TaskDescription" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="dueDate" class="form-label">Due Date</label>
+                    <input type="date" class="form-control" id="dueDate" name="DueDate" value="@Model.TaskModel.DueDate" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="ddlStatus" class="form-label">Status</label>
+                        <select class="form-select" id="ddlStatus" name="Status">
+                            
+                            <option value="1">New</option>
+                            <option value="2">In-Progress</option>
+                            <option value="3">Completed</option>
+                            <option value="4">On-Hold</option>
+                            <option value="5">Re-Open</option>
+                            <option value="6">Closed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ddlPriority" class="form-label">Task Priority</label>
+                        <select class="form-select" id="ddlPriority">
+                        <option value="low" selected='@Model.TaskModel.Priority == "low" ? "selected" : ""'>Low</option>
+                        <option value="medium" selected='@Model.TaskModel.Priority == "medium" ? "selected" : ""'>Medium</option>
+                        <option value="high" selected='@Model.TaskModel.Priority == "high" ? "selected" : ""'>High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="assignedTo" class="form-label">Assigned To</label>
+                        <select class="form-select" id="assignedTo">
+                            <option value="0">--Select--</option>                            
+                            @foreach (var employee in Model.Employees)
+                            {
+                            bool selected = employee.EmployeeId == Convert.ToInt32(Model.TaskModel.AssignedTo) ? true : false;
+                            <option value="@employee.EmployeeId" selected="@selected">@employee.EmployeeName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="assignedBy" class="form-label">Assigned By</label>
+                        <select class="form-select" id="assignedBy">
+                            <option value="0">--Select--</option>
+                            @foreach (var employee in Model.Employees)
+                            {
+							bool selected = employee.EmployeeId == Convert.ToInt32(Model.TaskModel.AssignedBy) ? true : false;
+                                <option value="@employee.EmployeeId" selected="@selected">@employee.EmployeeName</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <label for="fUpload" class="form-label">File Upload</label>
+                        <input type="file" class="form-control" id="fUpload" name="fUpload" />
+                    </div>
+                </div>
+
+                <div class="text-end">
+                <button id="btnSubmit" type="submit" class="btn btn-success">@(Model.TaskModel.Id > 0 ? "Update" : "Submit")</button>
+                </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS File -->
+<script src="~/js/task/task.js" asp-append-version="true"></script>

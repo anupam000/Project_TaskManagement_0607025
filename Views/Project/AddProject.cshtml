@@ -1,0 +1,45 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Project";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Add New Project</h4>
+        </div>
+        <div class="card-body">
+            <form id="addProjectForm">
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label for="ProjectName">Project Name</label>
+                        <input type="text" class="form-control" id="ProjectName" placeholder="Enter project name" />
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="ProjectDescription">Project Description</label>
+                        <input type="text" class="form-control" id="ProjectDescription" placeholder="Enter description" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label for="ProjectStartDate">Project Start Date</label>
+                        <input type="date" class="form-control" id="ProjectStartDate" />
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="ProjectEndDate">Project End Date</label>
+                        <input type="date" class="form-control" id="ProjectEndDate" />
+                    </div>
+                </div>
+                <div class="text-right mt-3">
+                    <button type="button" id="btnAddProject" class="btn btn-success">Add Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="showProjectPartial" class="mt-4">
+        <!-- Partial view will be loaded here -->
+    </div>
+</div>
+
+<script src="~/js/project/project.js" asp-append-version="true"></script>
